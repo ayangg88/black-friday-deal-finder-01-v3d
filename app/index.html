@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriceLedger Max — Black Friday deals, checked 28 Nov 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div>
+      <h1>PRICELEDGER <span>MAX</span></h1>
+      <p class="tagline">Every Black Friday deal checked this morning — sale price, usual price, and an honest verdict on each one.</p>
+    </div>
+    <nav class="mast-nav"><a href="#/">Ledger</a><a href="#/compare">Store showdowns</a><a href="?verdict=New+lows#/">New lows only</a></nav>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <section id="view-ledger">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search a product, store or category…" aria-label="Search deals">
+      <div class="pills" role="group" aria-label="Category">
+        <button data-cat="All" class="on">All</button>
+        <button data-cat="Audio">Audio</button>
+        <button data-cat="TVs">TVs</button>
+        <button data-cat="Laptops">Laptops</button>
+        <button data-cat="Gaming">Gaming</button>
+        <button data-cat="Phones">Phones</button>
+        <button data-cat="Home">Home</button>
+        <button data-cat="Toys">Toys</button>
+        <button data-cat="Storage">Storage</button>
+      </div>
+      <div class="selects">
+        <label>Store <select id="store"><option>All</option><option>Amazon</option><option>Best Buy</option><option>Target</option><option>Walmart</option><option>Costco</option><option>Newegg</option></select></label>
+        <label>Min discount <select id="min"><option value="0">Any</option><option value="20">20%+</option><option value="30">30%+</option><option value="40">40%+</option><option value="50">50%+</option></select></label>
+        <label>Sort <select id="sort"><option value="score">Best score</option><option value="pct">Biggest % off</option><option value="saved">Biggest $ saved</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label>
+        <span class="vfilter" role="group" aria-label="Verdict filter">
+          <button data-verdict="All" class="on">All deals</button>
+          <button data-verdict="New lows">★ New lows</button>
+          <button data-verdict="Real deals">Real deals only</button>
+        </span>
+        <span id="count" class="count"></span>
+      </div>
+    </div>
+
+    <table class="ledger">
+      <thead><tr><th>SCORE</th><th>PRODUCT</th><th>STORE</th><th>SALE</th><th>WAS</th><th>OFF</th><th>VERDICT</th><th>CHECKED</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="cards" class="cards"></div>
+    <p class="note">Click any row for the evidence: why it earned its verdict, the sale against the usual price, and the same product at other stores where we found it. Prices read 28 Nov 2026, 08:15–10:40 WIB, from store pages and trackers that name the store. “Was” is the store’s list price, or its 30-day median where the list moved.</p>
+  </section>
+
+  <section id="view-compare" hidden>
+    <h2>Store showdowns — the same product, every price we found</h2>
+    <p class="lede">Twelve products priced at two or three stores this morning. The best price is marked; the gap is what you save by picking the right store instead of the dearest one.</p>
+    <div id="showdowns" class="shows"></div>
+    <p><a href="#/">← Back to the ledger</a></p>
+  </section>
+
+  <section id="view-detail" hidden>
+    <div id="detail"></div>
+  </section>
+</main>
+
+<footer>
+  <p>PriceLedger Max — a Black Friday 2026 deal finder. 56 deals across 8 categories and 6 stores, each checked on 28 November 2026. Verdicts are honest: two items are marked WAIT and one FAKE SALE, because a cut that never happened is not a deal. Store links open the product at its store. No prices are taken on trust: every “was” price is the store’s own list or 30-day median, and every NEW LOW is checked against tracker history.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
